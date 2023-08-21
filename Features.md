@@ -107,9 +107,9 @@ new Invocation("com.example.Example").ofConstructor()
 
 ```java
 new Invocation("[[Lcom.example.Example;").ofConstructor()    
-        .with(6).with(4)
+        .with(6)
+        .with(4)
         .invoke();
-    
 ```
 </td><td>
 
