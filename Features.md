@@ -93,7 +93,7 @@ This is the same as typing `Example.class` and `(object instanceof Example)`, re
 new Invocation("com.example.Example").ofConstructor()
         .with(CharSequence.class, "Hello world!")
         .with((int) 1337)
-        .invoke();
+        .invoke()
 ```
 </td><td>
 
@@ -109,7 +109,7 @@ new Invocation("com.example.Example").ofConstructor()
 new Invocation("[[Lcom.example.Example;").ofConstructor()    
         .with(6)
         .with(4)
-        .invoke();
+        .invoke()
 ```
 </td><td>
 
@@ -131,7 +131,7 @@ This is the same as typing `new Example("Hello world!", 1337)` and `new Example[
 new Invocation("com.example.Example").ofMethod(void.class, "method")
         .with(CharSequence.class, "Hello world!")
         .with((int) 1337)
-        .invoke();
+        .invoke()
 ```
 </td><td>
 
@@ -145,7 +145,7 @@ new Invocation("com.example.Example").ofMethod(void.class, "method")
 new Invocation("com.example.Example", instance).ofMethod(void.class, "method")    
         .with(CharSequence.class, "Hello world!")
         .with((int) 1337)
-        .invoke();
+        .invoke()
 ```
 </td><td>
 
