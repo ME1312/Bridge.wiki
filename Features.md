@@ -72,7 +72,7 @@ new Invocation("com.example.Example").ofClassLiteral()
 <tr><td>
 
 ```java
-new Invocation("com.example.Example", object).ofInstanceOf()     
+new Invocation("com.example.Example", object).ofInstanceOf()    
 ```
 </td><td>
 
@@ -106,7 +106,7 @@ new Invocation("com.example.Example").ofConstructor()
 <tr><td>
 
 ```java
-new Invocation("[[Lcom.example.Example;").ofConstructor()     
+new Invocation("[[Lcom.example.Example;").ofConstructor()    
         .with(6).with(4)
         .invoke();
 
@@ -142,7 +142,7 @@ new Invocation("com.example.Example").ofMethod(void.class, "method")
 <tr><td>
 
 ```java
-new Invocation("com.example.Example", instance).ofMethod(void.class, "method")     
+new Invocation("com.example.Example", instance).ofMethod(void.class, "method")    
         .with(CharSequence.class, "Hello world!")
         .with((int) 1337)
         .invoke();
@@ -177,7 +177,7 @@ new Invocation("com.example.Example").ofField(Object.class, "field").get()
 <tr><td>
 
 ```java
-new Invocation("com.example.Example").ofField(Object.class, "field").getAndSet(value)     
+new Invocation("com.example.Example").ofField(Object.class, "field").getAndSet(value)    
 ```
 <pre></pre></td><td>
 
@@ -203,7 +203,7 @@ new Invocation("com.example.Example").ofField(Object.class, "field").set(value)
 <tr><td>
 
 ```java
-new Invocation("com.example.Example").ofField(Object.class, "field").setAndGet(value)     
+new Invocation("com.example.Example").ofField(Object.class, "field").setAndGet(value)    
 ```
 <pre></pre></td><td>
 
