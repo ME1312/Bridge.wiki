@@ -280,7 +280,7 @@ Yep, you can simply declare any instance of an exception unchecked when you thro
 ```java
 try {
     Unchecked.<ExampleException>check();
-    // do something
+    // some calls that might throw that exception
 } catch (ExampleException e) {
     // exception handling
 }
