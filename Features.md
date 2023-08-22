@@ -1,8 +1,9 @@
 Bridge is a post-compile maven plugin that injects new advanced functionality into the Java language despite using existing semantics. Currently, we add the following features:
 * [**Redirection of constructors, methods, &amp; fields**](#bridges) *with* `@Bridge`
 * [**Unsafe native referencing of classes, constructors, methods, &amp; fields**](#invocations) *with* `Invocation`
-* [**Unrestricted `goto` execution jumping**](#jumps) *with* `Label` &amp; `Jump`
 * [**Automatic multi-release class forking**](#forks) *with* `Invocation.LANGUAGE_LEVEL`
+* [**Unrestricted `goto` execution jumping**](#jumps) *with* `Label` &amp; `Jump`
+* [**Native unchecked exception throwing &amp; handling**](#unchecked-exceptions) *with* `Unchecked`
 * [**Post-compile class hierarchy modification**](#type-adoption) *with* `@Adopt`
 * [**Public implementation hiding**](#appending-the-synthetic-modifier) *with* `@Synthetic`
 * [**Optional stripping of debug metadata**](#removing-debug-metadata)
@@ -219,9 +220,31 @@ In reality, individual instructions may be omitted or swapped for more appropria
 For more information about the instructions themselves, see the [Java Virtual Machine Specification](https://docs.oracle.com/javase/specs/jvms/se8/html/jvms-6.html).*
 <br><br>
 
+# Forks
+Multi-release jar files were introduced in Java 9, and they're great for allowing you to maintain the backwards-compatibility that java users know and love,
+but, well... having to maintain several versions of the same source files just to make use of modern API functionality makes actually targeting multiple versions a rather painful experience.
+Forget about forgetting to update the nth version of a class buried in `META-INF` and let the recompiler fork it for you.
+<br><br>
+
+```java
+if (Invocation.LANGUAGE_LEVEL >= 9) {
+    System.out.println("This statement only appears in Java 9+");
+}
+```
+Like this, you can derive multiple classes with version-specific code from just one source file.
+The recompiler will detect, remove, and perform the comparison itself to generate the required forks.
+<br><br>
+
+```java
+return (Invocation.LANGUAGE_LEVEL > 18)? Objects.toIdentityString(object) : object.toString();
+```
+This tactic can be used pretty much anywhere a boolean expression is evaluated, and supports all forms of integer constant comparison.
+The only restrictions here are that `LANGUAGE_LEVEL` must be the first operand in the expression, and that you may only fork to supported language levels above the one used to compile your class.
+<br><br>
+
 # Jumps
 The Java Language Standard reserved the keyword `goto` all they way back in 1.0... but then refused to implement it for the sake of readability.
-I personally don't even really disagree with that sentiment... but sometimes, you just need it. If you know, you know. So, that functionality ended up here.
+I personally don't even really disagree with that sentiment, but sometimes, you just need it. If you know, you know. So, that functionality ended up here.
 `Jump` provides an actual implementation in the absence of, and supplants, the abandoned `goto` keyword.
 <br><br>
 
@@ -244,26 +267,25 @@ You can jump forwards, backwards, in, and out of `if` statements and loops.
 The only restriction is that your `Jump` must be in the same lambda/method as the corresponding `Label`.
 <br><br>
 
-# Forks
-Multi-release jar files were introduced in Java 9, and they're great for allowing you to maintain the backwards-compatibility that java users know and love,
-but, well... having to maintain several versions of the same source files just to make use of modern API functionality makes actually targeting multiple versions a rather painful experience.
-Forget about forgetting to update the nth version of a class buried in `META-INF` and let the recompiler fork it for you.
+# Unchecked Exceptions
+Java supports both checked and unchecked exceptions. This functionality is limited, however, by the fact that you are required to handle all checked exceptions that may occur within your method or add them to your method's signature &ndash; forcing any downstream developer using that method to make the same choice yet again. It's a system designed with good intentions, but it can be annoying at times... which is why we, too, are providing a way around this.
 <br><br>
 
 ```java
-if (Invocation.LANGUAGE_LEVEL >= 9) {
-    System.out.println("This statement only appears in Java 9+");
+throw new Unchecked(new ExampleException());
+```
+Yep, you may simply declare any instance of an exception unchecked when you throw. Unlike other solutions, this isn't a wrapper, and there's no method calls required under the hood. It just works.
+<br><br>
+
+```java
+try {
+    Unchecked.<ExampleException>check();
+    // do something
+} catch (ExampleException e) {
+    // exception handling
 }
 ```
-Like this, you can derive multiple classes with version-specific code from just one source file.
-The recompiler will detect, remove, and perform the comparison itself to generate the required forks.
-<br><br>
-
-```java
-return (Invocation.LANGUAGE_LEVEL > 18)? Objects.toIdentityString(object) : object.toString();
-```
-This tactic can be used pretty much anywhere a boolean expression is evaluated, and supports all forms of integer constant comparison.
-The only restrictions here are that `LANGUAGE_LEVEL` must be the first operand in the expression, and that you may only fork to supported language levels above the one used to compile your class.
+We also provide a way for you to bring those unchecked checked exceptions back into scope. It, too, will disappear from your code after it compiles, leaving only the code with exceptions you want to handle.
 <br><br>
 
 # Adjustments
