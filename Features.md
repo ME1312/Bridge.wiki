@@ -288,10 +288,7 @@ try {
 We also provide a way for you to bring those unchecked checked exceptions back into scope. These, too, will disappear from your code after it compiles, leaving behind only the code with exceptions you want to handle.
 <br><br>
 
-# Adjustments
-The last major feature Bridge offers is a suite of minor features for adjusting classes &ndash; we called these Adjustments.
-<br>
-### Type Adoption
+# Type Adoption
 This is an advanced feature that allows a class to `@Adopt` new parent classes and attributes post-compilation.
 You'll likely end up using it alongside `@Bridge` to resolve generic type disputes when extending or implementing classes and interfaces.
 <br><br>
@@ -306,7 +303,7 @@ In addition to that, though, whatever class you choose to extend must have acces
 exact matches to what may have been specified in your `super()` calls. If you didn't specify `super()`, then that would be the default zero-argument constructor.
 <br><br>
 
-### Appending the Synthetic Modifier
+# Appending the Synthetic Modifier
 Java compilers use the synthetic modifier to mark automatically generated elements that downstream developers don't necessarily need to see.
 With the `@Synthetic` annotation, you can do the same for any element. This is then used by IDEs to determine what to show downstream developers.<br><br>
 ```java
@@ -319,7 +316,7 @@ Given its simplicity, this works across classes, constructors, methods, and fiel
 It is not recommended to use this with the purpose of achieving "*security through obscurity,*" however, as this will <ins>not</ins> protect you from invocations and reflection.
 <br><br>
 
-### Removing Debug Metadata
+# Removing Debug Metadata
 Last, but not least, this section describes the `flags` section of the plugin configuration.
 Specify as little or as many of these as you need to get the output you desire.
 As the section title implies, most of these are indeed for managing metacode.
