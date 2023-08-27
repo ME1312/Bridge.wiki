@@ -8,7 +8,7 @@ Bridge is a post-compile maven plugin that injects new advanced functionality in
 * [**Public implementation hiding**](#appending-the-synthetic-modifier) *with* `@Synthetic`
 * [**Optional stripping of debug metadata**](#removing-debug-metadata)
 
-*Javadocs for specific code elements discussed on this page can be found [here](https://dev.me1312.net/jenkins/job/Bridge/javadoc).*
+*Javadocs for specific code elements discussed on this page can be found [here](https://dev.me1312.net/jenkins/job/Bridge/javadoc/bridge/package-summary.html).*
 <br><br>
 
 # Bridges
