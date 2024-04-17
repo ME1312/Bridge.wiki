@@ -73,7 +73,7 @@ new Invocation("com.example.Example").ofClassLiteral()
 <tr><td>
 
 ```java
-new Invocation("com.example.Example", object).ofInstanceOf()    
+new Invocation(object).ofInstanceOf("com.example.Example")    
 ```
 </td><td>
 
