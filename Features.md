@@ -331,6 +331,7 @@ As the section title implies, most of these are indeed for managing metacode.
         <flag>no-source-names</flag>   <!-- ==> removes source file names from classes -->
         <flag>no-source-ext</flag>     <!-- ==> removes source file extension data from classes -->
         <flag>no-module-versions</flag><!-- removes module version from module-info.class -->
+        <flag>no-named-params</flag>   <!-- removes parameter names in methods -->
         <flag>no-named-locals</flag>   <!-- removes variable names in methods -->
         <flag>no-line-numbers</flag>   <!-- removes line numbers in methods -->
     </flags>
