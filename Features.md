@@ -294,7 +294,7 @@ HashMap<Object, Generic<Type<Disaster<?>>>> complex = new HashMap<>();
 // but what you need is this
 Map<Object, Generic<?>> simple = Unchecked.cast(complex);
 ```
-And if you find yourself in need of unchecked casting when working with other types, we've got you covered there, too. These leave behind only the code required to make the conversion, which for the above example, is nothing.
+And, if you find yourself in need of unchecked casting when working with other types, we've got you covered there, too. These leave behind only the code required to make the conversion, which for the above example, is nothing.
 <br><br>
 
 # Type Adoption
