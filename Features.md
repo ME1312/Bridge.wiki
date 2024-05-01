@@ -3,7 +3,7 @@ Bridge is a post-compile maven plugin that injects new advanced functionality in
 * [**Unsafe native referencing of classes, constructors, methods, &amp; fields**](#invocations) *with* `Invocation`
 * [**Unrestricted `goto` execution jumping**](#jumps) *with* `Label` &amp; `Jump`
 * [**Automatic multi-release class forking**](#forks) *with* `Invocation.LANGUAGE_LEVEL`
-* [**Native unchecked casting, throwing, &amp; handling**](#unchecked-exceptions) *with* `Unchecked`
+* [**Native unchecked casting, throwing, &amp; handling**](#unchecked) *with* `Unchecked`
 * [**Post-compile class hierarchy modification**](#type-adoption) *with* `@Adopt`
 * [**Public implementation hiding**](#appending-the-synthetic-modifier) *with* `@Synthetic`
 * [**Optional stripping of debug metadata**](#removing-debug-metadata)
@@ -267,7 +267,7 @@ This tactic can be used pretty much anywhere a boolean expression is evaluated, 
 The only restrictions here are that `LANGUAGE_LEVEL` must be the first operand in the expression, and that you may only fork to supported language levels above the one used to compile your class.
 <br><br>
 
-# Unchecked Exceptions
+# Unchecked
 Java supports both checked and unchecked exceptions. This functionality is limited, however, by the fact that you are required to handle all checked exceptions that may occur within your method or add them to your method's signature &ndash; forcing any downstream developer using that method to make the same choice yet again. It's a system designed with good intentions, but it can be annoying at times... which is why we, too, are providing a way around this.
 <br><br>
 
