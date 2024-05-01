@@ -3,7 +3,7 @@ Bridge is a post-compile maven plugin that injects new advanced functionality in
 * [**Unsafe native referencing of classes, constructors, methods, &amp; fields**](#invocations) *with* `Invocation`
 * [**Unrestricted `goto` execution jumping**](#jumps) *with* `Label` &amp; `Jump`
 * [**Automatic multi-release class forking**](#forks) *with* `Invocation.LANGUAGE_LEVEL`
-* [**Native unchecked exception throwing &amp; handling**](#unchecked-exceptions) *with* `Unchecked`
+* [**Native unchecked casting, throwing, &amp; handling**](#unchecked-exceptions) *with* `Unchecked`
 * [**Post-compile class hierarchy modification**](#type-adoption) *with* `@Adopt`
 * [**Public implementation hiding**](#appending-the-synthetic-modifier) *with* `@Synthetic`
 * [**Optional stripping of debug metadata**](#removing-debug-metadata)
@@ -286,6 +286,15 @@ try {
 }
 ```
 We also provide a way for you to bring those unchecked checked exceptions back into scope. These, too, will disappear from your code after it compiles, leaving behind only the code with exceptions you want to handle.
+<br><br>
+
+```java
+// suppose this exists somewhere
+HashMap<Object, Generic<Type<Disaster<?>>>> complex = new HashMap<>();
+// but what you need is this
+Map<Object, Generic<?>> simple = Unchecked.cast(complex);
+```
+And if you find yourself in need of unchecked casting of other types, we've got you covered there, too. These leave behind only the code required to make the conversion, which for the above example, is nothing.
 <br><br>
 
 # Type Adoption
