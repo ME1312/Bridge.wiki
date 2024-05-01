@@ -290,11 +290,11 @@ We also provide a way for you to bring those unchecked checked exceptions back i
 
 ```java
 // suppose this exists somewhere
-HashMap<Object, Generic<Type<Disaster<?>>>> complex = new HashMap<>();
+LinkedList<Generic<Type<Disaster<?>>>> complex = new LinkedList<>();
 // but what you need is this
-Map<Object, Generic<?>> simple = Unchecked.cast(complex);
+List<Generic<?>> simple = Unchecked.cast(complex);
 ```
-And, if you find yourself in need of unchecked casting when working with other types, we've got you covered there, too. These leave behind only the code required to make the conversion, which for the above example, is nothing.
+And, if you find yourself in need of simplified unchecked casting when working with other types, we've got you covered there, too. These leave behind only the code required to make the conversion, which for the above example, is nothing.
 <br><br>
 
 # Type Adoption
