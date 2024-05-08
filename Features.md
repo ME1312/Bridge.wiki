@@ -1,4 +1,4 @@
-Bridge is a post-compile maven plugin that injects new advanced functionality into the Java language despite using existing semantics. Currently, we add the following features:
+Bridge is a post-compile maven plugin that injects new advanced functionality into the Java language using existing semantics. Currently, we add the following features:
 * [**Redirection of constructors, methods, &amp; fields**](#bridges) *with* `@Bridge`
 * [**Unsafe native referencing of classes, constructors, methods, &amp; fields**](#invocations) *with* `Invocation`
 * [**Unrestricted `goto` execution jumping**](#jumps) *with* `Label` &amp; `Jump`
