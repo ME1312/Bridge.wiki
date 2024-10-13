@@ -279,8 +279,16 @@ Yep, you can simply declare any instance of an exception unchecked when you thro
 
 ```java
 try {
+    // some code that might throw ExampleException
+} catch (Unchecked | ExampleException e) {}
+```
+If re-throwing exceptions isn't your style, then try declaring exceptions unchecked like this, instead. Exceptions listed after your declaration will have their catch blocks removed until the try block itself can be removed from your code, allowing the exceptions within to propagate naturally from where they occurred.
+<br><br>
+
+```java
+try {
     Unchecked.<ExampleException>check();
-    // some calls that might throw that exception
+    // some code that might throw ExampleException
 } catch (ExampleException e) {
     // exception handling
 }
