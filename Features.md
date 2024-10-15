@@ -280,9 +280,11 @@ Yep, you can simply declare any instance of an exception unchecked when you thro
 ```java
 try {
     // some code that might throw ExampleException
-} catch (Unchecked | ExampleException e) {}
+} catch (ExampleException e) {
+    throw Unchecked.boomerang();
+}
 ```
-If rethrowing exceptions isn't your style, then try declaring exceptions unchecked like this instead. Exceptions listed after your declaration will have their catch blocks removed until the try block itself can be removed from your code, allowing the exceptions within to propagate naturally from where they occurred.
+If rethrowing exceptions isn't your style, then try boomeranging them instead. The listed exceptions will have their catch blocks removed until the try block itself can be removed, allowing the exceptions within to propagate naturally from the location at which they were originally thrown.
 <br><br>
 
 ```java
